@@ -3,6 +3,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
+  // Import maps need Safari 16.4; on older iPhones every page failed with "Module specifier '#entry'".
+  experimental: { entryImportMap: false },
   css: ["~/assets/css/main.css"],
   devtools: { enabled: true },
 
