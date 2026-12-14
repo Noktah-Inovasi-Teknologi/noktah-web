@@ -12,7 +12,7 @@ export default defineAppConfig({
       success: "emerald",
       info: "blue",
       warning: "amber",
-      error: "rose",
+      error: "red",
       neutral: "neutral",
     },
   },

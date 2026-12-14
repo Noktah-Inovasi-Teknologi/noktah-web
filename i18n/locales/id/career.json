@@ -1,19 +1,18 @@
 {
   "career": {
     "seo": {
-      "title": "Karier — Noktah Inovasi Teknologi",
+      "title": "Karier — Noktah",
       "description": "Posisi yang sedang dibuka di Eskala, Venyu, dan Noktah. Lihat posisinya dan lamar langsung dari halaman ini.",
       "ogTitle": "Karier di Noktah",
       "ogDescription": "Posisi yang sedang dibuka di Eskala, Venyu, dan Noktah.",
       "keywords": "karier noktah, lowongan kerja, eskala, venyu, noktah, Yogyakarta"
     },
     "hero": {
-      "headingPre": "Bergabung bersama",
-      "headingAccent": "Noktah",
+      "heading": "Karier di Noktah",
       "description": "Posisi yang sedang dibuka di Eskala, Venyu, dan Noktah."
     },
     "list": {
-      "view": "Lihat & lamar",
+      "view": "Lihat dan lamar",
       "closes": "Batas melamar {date}",
       "empty": "Saat ini belum ada posisi yang dibuka.",
       "loadError": "Daftar posisi belum bisa dimuat. Coba lagi sebentar lagi.",
@@ -86,6 +85,48 @@
       "title": "Lamaran Anda sudah kami terima",
       "body": "Terima kasih sudah melamar. Jika ada langkah berikutnya, kami akan menghubungi Anda lewat email.",
       "back": "Lihat posisi lain"
+    },
+    "culture": {
+      "heading": "Budaya inovasi kami",
+      "description": "Kami percaya inovasi terbaik lahir dari tim yang beragam, di lingkungan yang mendorong eksperimen, memandang kegagalan sebagai pelajaran, dan menghargai keberanian berpikir.",
+      "experiment": {
+        "title": "Bereksperimen tanpa ragu",
+        "body": "Kami mendorong pengambilan risiko yang terukur dan belajar dari setiap hasilnya."
+      },
+      "crossFunctional": {
+        "title": "Berpikir lintas fungsi",
+        "body": "Solusi terbaik muncul ketika berbagai sudut pandang saling berkolaborasi."
+      },
+      "moveFast": {
+        "title": "Bergerak cepat, belajar lebih cepat",
+        "body": "Kecepatan dan kelincahan adalah kunci untuk tetap unggul hari ini."
+      }
+    },
+    "apply": {
+      "heading": "Cara melamar",
+      "apply": {
+        "title": "Lamar",
+        "body": "Isi formulir di halaman posisi dan unggah CV Anda."
+      },
+      "task": {
+        "title": "Tugas",
+        "body": "Kerjakan tugas singkat sesuai posisi yang Anda lamar."
+      },
+      "interview": {
+        "title": "Wawancara",
+        "body": "Bicara langsung dengan tim kami."
+      },
+      "offer": {
+        "title": "Penawaran",
+        "body": "Jika Anda terpilih, kami mengirim penawaran kerja."
+      }
+    },
+    "summary": {
+      "closes": "Batas melamar",
+      "daysLeft": "Hari terakhir | {n} hari lagi | {n} hari lagi",
+      "type": "Jenis pekerjaan",
+      "location": "Lokasi",
+      "jump": "Lamar posisi ini"
     }
   }
 }

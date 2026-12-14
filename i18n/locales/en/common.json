@@ -1,34 +1,29 @@
 {
   "nav": {
+    "label": "Main navigation",
     "home": "Home",
-    "about": "About Us",
-    "brands": "Brands",
-    "contact": "Contact Us",
+    "about": "About us",
+    "brands": "Our brands",
     "career": "Careers",
-    "toggleMenu": "Toggle navigation menu",
-    "toggleTheme": "Toggle dark mode",
-    "language": "Language"
+    "contact": "Contact us",
+    "toggleMenu": "Open navigation menu",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode"
   },
   "footer": {
-    "tagline": "The main holding brand of CV. Amerta Meta Data, pushing beyond conventional limits through cross-field innovation.",
-    "officeHeading": "Our Office",
-    "contactHeading": "Contact Us",
-    "socialHeading": "Connect With Us",
-    "quickLinks": "Quick Links",
-    "brandsHeading": "Our Brands",
-    "copyright": "© {year} Noktah Inovasi Teknologi. All rights reserved.",
+    "tagline": "Pushing past conventional limits through cross-field innovation.",
+    "city": "Yogyakarta, Indonesia",
+    "pagesHeading": "Pages",
+    "brandsHeading": "Brands",
+    "copyright": "© {year} Noktah",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "dataDeletion": "Data Deletion"
   },
-  "brandTaglines": {
-    "eskala": "Healthcare Digital Marketing",
-    "venyu": "Sports Venue Management"
-  },
   "common": {
-    "logoAlt": "Noktah Logo",
-    "opensInNewTab": "Opens in a new tab",
+    "logoAlt": "Noktah logo",
+    "opensInNewTab": "opens in a new tab",
     "lastUpdated": "Last updated",
-    "backToTop": "Back to top"
+    "onThisPage": "On this page"
   }
 }

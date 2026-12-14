@@ -15,7 +15,7 @@
  */
 export const COMPANY = {
   legalName: 'CV. Amerta Meta Data',
-  brandName: 'Noktah Inovasi Teknologi',
+  brandName: 'Noktah',
 
   email: 'core@noktah.co',
   emailHref: 'mailto:core@noktah.co',

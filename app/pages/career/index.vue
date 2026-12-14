@@ -1,50 +1,58 @@
 <template>
-  <div class="min-h-screen">
-    <section class="pt-20 pb-8 relative">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6">
-          {{ t('career.hero.headingPre') }} <span class="text-primary-500">{{ t('career.hero.headingAccent') }}</span>
-        </h1>
-        <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-          {{ t('career.hero.description') }}
-        </p>
-      </div>
-    </section>
+  <div>
+    <PageHeader :title="t('career.hero.heading')" :lead="t('career.hero.description')" />
 
-    <section class="pb-24 relative">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <!-- Openings: one flat list, the unit logo on each row -->
+    <section class="pt-6 pb-14">
+      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:px-6 lg:px-8">
         <div v-if="error" class="glass rounded-2xl p-8 text-center" role="alert">
-          <p class="text-gray-700 dark:text-gray-300 mb-4">{{ t('career.list.loadError') }}</p>
+          <p class="mb-4 text-gray-700 dark:text-gray-300">{{ t('career.list.loadError') }}</p>
           <UButton class="rounded-full" @click="() => refresh()">{{ t('career.list.retry') }}</UButton>
         </div>
 
-        <div v-else-if="!groups.length && status !== 'pending'" class="glass rounded-2xl p-8 text-center">
+        <div v-else-if="!openings.length && status !== 'pending'" class="glass rounded-2xl p-8 text-center">
           <p class="text-lg text-gray-700 dark:text-gray-300">{{ t('career.list.empty') }}</p>
         </div>
 
-        <div v-for="g in groups" :key="g.key" class="glass rounded-2xl p-5 sm:p-8">
-          <CareerUnitLogo :unit="g.key" :name="g.name" class="mb-4" />
-          <ul class="divide-y divide-gray-200/70 dark:divide-white/10">
-            <li v-for="o in g.items" :key="o.slug" class="py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div class="min-w-0">
-                <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ o.title }}</h2>
-                <p v-if="meta(o)" class="text-sm text-gray-600 dark:text-gray-400 mt-1">{{ meta(o) }}</p>
-                <CareerDeadline v-if="o.closes_on" class="mt-2">{{ t('career.list.closes', { date: formatCloseDate(o.closes_on, locale) }) }}</CareerDeadline>
-              </div>
-              <UButton :to="localePath(`/career/${o.slug}`)" class="rounded-full shrink-0 self-start sm:self-auto">
-                {{ t('career.list.view') }}
-              </UButton>
-            </li>
-          </ul>
+        <ul v-else class="flex flex-col gap-3">
+          <li v-for="o in openings" :key="o.slug">
+            <CareerOpeningRow :opening="o" />
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Culture -->
+    <section class="py-14">
+      <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
+        <SectionHeading :title="t('career.culture.heading')" :description="t('career.culture.description')" />
+        <div class="grid gap-6 md:grid-cols-3">
+          <div v-for="k in CULTURE" :key="k" class="glass flex flex-col gap-2 rounded-2xl p-6">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ t(`career.culture.${k}.title`) }}</h3>
+            <p class="leading-relaxed text-gray-600 dark:text-gray-400">{{ t(`career.culture.${k}.body`) }}</p>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- How to apply -->
+    <section class="pt-14 pb-20">
+      <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
+        <SectionHeading :title="t('career.apply.heading')" />
+        <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <li v-for="(k, i) in STEPS" :key="k" class="glass flex flex-col gap-3 rounded-2xl p-6">
+            <span class="flex size-9 items-center justify-center rounded-full bg-primary text-[15px] font-bold text-inverted" aria-hidden="true">{{ i + 1 }}</span>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ t(`career.apply.${k}.title`) }}</h3>
+            <p class="leading-relaxed text-gray-600 dark:text-gray-400">{{ t(`career.apply.${k}.body`) }}</p>
+          </li>
+        </ol>
       </div>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
-const { t, te, locale } = useI18n()
-const localePath = useLocalePath()
+const { t, locale } = useI18n()
 
 useSeoMeta({
   title: () => t('career.seo.title'),
@@ -59,24 +67,19 @@ useSeoMeta({
   keywords: () => t('career.seo.keywords'),
 })
 
+const CULTURE = ['experiment', 'crossFunctional', 'moveFast'] as const
+const STEPS = ['apply', 'task', 'interview', 'offer'] as const
+
 const { data, error, status, refresh } = await useFetch<{ openings: CareerOpening[] }>('/api/career/openings', {
   query: computed(() => ({ locale: locale.value })),
 })
 
-// Eskala, Venyu, Noktah in that order; a Unit with nothing open is not shown.
-const groups = computed(() => {
-  const by = new Map<string, { key: string; name: string; items: CareerOpening[] }>()
-  for (const o of data.value?.openings ?? []) {
-    const key = unitKey(o)
-    if (!by.has(key)) by.set(key, { key, name: unitName(o), items: [] })
-    by.get(key)!.items.push(o)
+// Eskala, Venyu, Noktah in that order; the Hub's order holds within a unit.
+const openings = computed(() => {
+  const rank = (o: CareerOpening) => {
+    const i = UNIT_ORDER.indexOf(unitKey(o))
+    return i === -1 ? UNIT_ORDER.length : i
   }
-  const rank = (k: string) => (UNIT_ORDER.includes(k) ? UNIT_ORDER.indexOf(k) : UNIT_ORDER.length)
-  return [...by.values()].sort((a, b) => rank(a.key) - rank(b.key))
+  return [...(data.value?.openings ?? [])].sort((a, b) => rank(a) - rank(b))
 })
-
-const meta = (o: CareerOpening) => [
-  o.location,
-  o.employment_type && (te(`career.employment.${o.employment_type}`) ? t(`career.employment.${o.employment_type}`) : o.employment_type),
-].filter(Boolean).join(' · ')
 </script>

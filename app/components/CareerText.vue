@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-4 text-gray-700 dark:text-gray-300">
     <template v-for="(b, i) in blocks" :key="i">
-      <ul v-if="b.kind === 'points'" class="space-y-2 pl-5 list-disc marker:text-primary-500">
+      <ul v-if="b.kind === 'points'" class="space-y-2 pl-5 list-disc marker:text-gray-400 dark:marker:text-gray-500">
         <li v-for="(line, n) in b.lines" :key="n">{{ line }}</li>
       </ul>
       <p v-else-if="b.kind === 'lead'" class="font-semibold text-gray-900 dark:text-white">{{ b.lines[0] }}</p>

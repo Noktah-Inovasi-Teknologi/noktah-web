@@ -1,19 +1,18 @@
 {
   "career": {
     "seo": {
-      "title": "Careers — Noktah Inovasi Teknologi",
+      "title": "Careers — Noktah",
       "description": "Open positions at Eskala, Venyu, and Noktah. See the roles and apply right from this page.",
       "ogTitle": "Careers at Noktah",
       "ogDescription": "Open positions at Eskala, Venyu, and Noktah.",
       "keywords": "noktah careers, jobs, eskala, venyu, noktah, Yogyakarta"
     },
     "hero": {
-      "headingPre": "Join",
-      "headingAccent": "Noktah",
+      "heading": "Careers at Noktah",
       "description": "Open positions at Eskala, Venyu, and Noktah."
     },
     "list": {
-      "view": "View & apply",
+      "view": "View and apply",
       "closes": "Apply by {date}",
       "empty": "No positions are open right now.",
       "loadError": "We can't load the positions right now. Please try again shortly.",
@@ -86,6 +85,48 @@
       "title": "We have received your application",
       "body": "Thank you for applying. If there is a next step, we will contact you by email.",
       "back": "See other positions"
+    },
+    "culture": {
+      "heading": "Our culture of innovation",
+      "description": "We believe that the best innovations come from diverse teams working in an environment that encourages experimentation, celebrates failure as learning, and rewards bold thinking.",
+      "experiment": {
+        "title": "Experiment fearlessly",
+        "body": "We encourage taking calculated risks and learning from every outcome."
+      },
+      "crossFunctional": {
+        "title": "Think cross-functionally",
+        "body": "Best solutions emerge when different perspectives collaborate."
+      },
+      "moveFast": {
+        "title": "Move fast, learn faster",
+        "body": "Speed and agility are key to staying ahead in today's world."
+      }
+    },
+    "apply": {
+      "heading": "How to apply",
+      "apply": {
+        "title": "Apply",
+        "body": "Fill in the form on the position page and upload your CV."
+      },
+      "task": {
+        "title": "Task",
+        "body": "Complete a short task for the position you applied for."
+      },
+      "interview": {
+        "title": "Interview",
+        "body": "Talk directly with our team."
+      },
+      "offer": {
+        "title": "Offer",
+        "body": "If you are selected, we send you a job offer."
+      }
+    },
+    "summary": {
+      "closes": "Apply by",
+      "daysLeft": "Last day | {n} day left | {n} days left",
+      "type": "Employment type",
+      "location": "Location",
+      "jump": "Apply for this position"
     }
   }
 }

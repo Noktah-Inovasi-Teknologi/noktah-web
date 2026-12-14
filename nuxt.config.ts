@@ -92,15 +92,16 @@ export default defineNuxtConfig({
   // Global SEO & App Configuration
   app: {
     head: {
-      title: 'Noktah Inovasi Teknologi - Cross-Field Innovation',
+      title: 'Noktah',
       meta: [
         { name: 'description', content: 'Innovation-driven company building cross-field solutions that redefine what\'s possible in technology, creativity, business, and beyond.' },
-        { name: 'author', content: 'Noktah Inovasi Teknologi' },
+        { name: 'author', content: 'Noktah' },
         { name: 'robots', content: 'index, follow' },
-        { name: 'theme-color', content: '#6366F1' },
-        { name: 'msapplication-TileColor', content: '#6366F1' },
+        { name: 'theme-color', content: '#F7F9FC', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#0D1117', media: '(prefers-color-scheme: dark)' },
+        { name: 'msapplication-TileColor', content: '#0F172A' },
         { name: 'msapplication-config', content: '/images/favicon/browserconfig.xml' },
-        { property: 'og:site_name', content: 'Noktah Inovasi Teknologi' },
+        { property: 'og:site_name', content: 'Noktah' },
         { property: 'og:type', content: 'website' },
         { property: 'og:locale', content: 'en_US' },
         { property: 'og:locale:alternate', content: 'id_ID' },
@@ -120,6 +121,11 @@ export default defineNuxtConfig({
   
   ui: {
     fonts: true
+  },
+
+  // Plus Jakarta Sans for all text, Montserrat for the wordmark only (see main.css).
+  fonts: {
+    defaults: { weights: [400, 500, 600, 700, 800], styles: ['normal', 'italic'] },
   },
   
   vite: {
