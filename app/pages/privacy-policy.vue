@@ -597,7 +597,7 @@
           </template>
           <div class="space-y-4 text-gray-700 dark:text-gray-300">
             <p>{{ t('privacy.applicants.lead') }}</p>
-            <div v-for="k in ['data', 'ai', 'detection', 'references', 'kept', 'requests', 'contactForm']" :key="k">
+            <div v-for="k in ['apply', 'task', 'interview', 'offer', 'ai', 'kept', 'requests', 'contactForm']" :key="k">
               <h4 class="font-semibold text-gray-900 dark:text-white">{{ t(`privacy.applicants.${k}Title`) }}</h4>
               <i18n-t v-if="k === 'requests'" keypath="privacy.applicants.requestsBody" tag="p" class="text-sm" scope="global">
                 <template #email>
