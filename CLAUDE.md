@@ -133,16 +133,29 @@ itself in and dissolves. It is deliberately monochrome.
 - Do **not** reintroduce per-section decorative blobs. There used to be 15 such
   wrappers duplicated across the pages (three shipping a colliding SVG
   `id="dots"`); one global backdrop replaces all of them.
-- Brand-coloured glows inside the brand cards on `/brands` are brand identity,
-  not ambient decoration, and are intentionally kept.
+- Each brand's gradient, accent and logo (`BrandPanel.vue`, values in
+  `app/utils/brands.ts`) are brand identity, not ambient decoration, and are
+  intentionally kept.
 
+**Ink, type and the dot.** Set in `app/assets/css/main.css`.
 
-Other conventions: pill shapes (rounded-full / rounded-2xl), interactive brand
-filtering with Vue transitions, arrow icons on external links, mobile-first grids.
+- **Ink.** `--ui-primary` is ink: #0F172A in light mode, and white with #0D1117
+  text in dark mode. Use `bg-primary text-inverted` and `UButton`'s default colour,
+  not a `primary-500` shade.
+- **Type.** Plus Jakarta Sans for all text. Montserrat appears only in the
+  `.wordmark` (NOKTAH).
+- **The dot.** Page and section headings end in a teal dot: `<NDot />`, via
+  `PageHeader.vue` and `SectionHeading.vue`.
+- **Legal pages** render through `LegalLayout.vue` (title, contents sidebar, prose).
+
+Other conventions: pill shapes (rounded-full / rounded-2xl), arrow icons on
+external links, mobile-first grids.
 
 
 ### Company Information
-- **Full Name**: Noktah Inovasi Teknologi
+- **Public name**: Noktah. Do not use "Noktah Inovasi Teknologi" on the site.
+- **Only the legal pages** show the parent company, street address and phone
+  number. Other pages show at most "Yogyakarta, Indonesia".
 - **Parent Company**: CV. Amerta Meta Data
 - **Address**: Jl. Perumnas Seturan No. 279, Kledokan, Caturtunggal, Kec. Depok, Kab. Sleman, Yogyakarta, Indonesia 55281
 - **Email**: core@noktah.co
@@ -150,9 +163,9 @@ filtering with Vue transitions, arrow icons on external links, mobile-first grid
 - **Social Media**: Instagram (@noktah.it), LinkedIn (company/noktah-it)
 
 ### Navigation Structure
-- **Main Nav**: Home, About Us, Brands, Contact Us
+- **Main Nav**: Home, About Us, Brands, Careers, plus a Contact button
 - **Brand Links**: All brands link to their respective websites
-- **Legal Pages**: Privacy Policy, Terms of Service (routes to be implemented)
+- **Legal Pages**: Privacy Policy, Terms of Service, Data Deletion
 
 ## Internationalisation
 
@@ -171,7 +184,7 @@ The site ships **Bahasa Indonesia (default) and English**, via `@nuxtjs/i18n`.
 
 ### Where the strings live
 
-`i18n/locales/<id|en>/{common,home,about,brands,contact,privacy,terms}.json` — split
+`i18n/locales/<id|en>/{common,home,about,brands,contact,career,privacy,terms,dataDeletion}.json` — split
 per page because 4,000+ words in one blob is unreviewable. Both locales must stay at
 identical key parity.
 
@@ -180,10 +193,9 @@ identical key parity.
 1. **`@` is special in vue-i18n messages.** A bare email address in a message
    (`your.email@example.com`) is parsed as a linked-message reference and throws at
    render time. Escape it: `your.email{'@'}example.com`.
-2. **Headings with a coloured accent word use `<i18n-t>` with an `{accent}` slot,**
-   not two concatenated strings — Indonesian puts the accent in a different position
-   ("Built to **Innovate**" vs "Lahir untuk **Berinovasi**"; "Our **Culture** of
-   Innovation" vs "**Budaya** Inovasi Kami").
+2. **Headings are one string per locale, ending in `<NDot />`.** Do not split a
+   heading into a pre/accent pair: word order differs between the languages
+   ("Our culture of innovation" vs "Budaya inovasi kami").
 3. **Lists, FAQ entries and select options must be `computed()`,** not plain arrays,
    or they keep stale strings after a language switch without a reload.
 4. Per-locale `<html lang>`, canonical and hreflang come from `useLocaleHead()` in
@@ -192,10 +204,8 @@ identical key parity.
 
 ## Development Notes
 
-- **Brand Filtering**: Interactive Vue transitions with staggered animations
 - **External Links**: All brand and social links open in new tabs with visual indicators
 - **Theme Support**: Full dark/light mode compatibility
 - **Performance**: Optimized gradients and CSS animations
 - **Glassmorphism**: Custom styling system for consistent glass effects
-- **Brand Accuracy**: Eskala description updated to reflect professional-grade + AI approach
-- **Clean Design**: Removed status badges, category tags for minimalist approach
+- **Clean Design**: No status badges or category tags

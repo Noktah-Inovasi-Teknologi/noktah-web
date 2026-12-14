@@ -1,5 +1,5 @@
 {
-  "name": "Noktah Inovasi Teknologi",
+  "name": "Noktah",
   "short_name": "Noktah",
   "description": "Cross-field innovation company building breakthrough solutions",
   "icons": [
@@ -14,7 +14,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#6366F1",
+  "theme_color": "#0F172A",
   "background_color": "#0D1117",
   "display": "standalone",
   "start_url": "/",

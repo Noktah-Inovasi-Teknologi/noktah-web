@@ -4,6 +4,11 @@
 @import "./blueprint.css";
 @import "./animations.css";
 
+/* Plus Jakarta Sans for everything; @nuxt/fonts (via Nuxt UI) finds the family here and serves it. */
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
 /* --ui-bg must stay opaque: Nuxt UI resolves `bg-default` from it for
    popovers, select menus and modals, which have to be readable against
    whatever sits behind them. */
@@ -13,6 +18,21 @@
 
 .dark {
     --ui-bg: #0D1117;
+}
+
+/* Buttons, links and the active nav pill are ink, not a colour: near-black
+   in light mode, white with dark text in dark mode. The breathing circle on
+   the home page stays the only saturated colour. `html` raises specificity
+   above Nuxt UI's generated :root / .dark colour variables. */
+html:root {
+    --ui-primary: #0F172A;
+    --ui-error: var(--ui-color-error-700);
+}
+
+html.dark {
+    --ui-primary: #FFFFFF;
+    --ui-text-inverted: #0D1117;
+    --ui-error: var(--ui-color-error-400);
 }
 
 /* The base colour lives on <html> so it paints the canvas, while <body>
@@ -29,4 +49,30 @@ html.dark {
 
 body {
     background-color: transparent;
+}
+
+/* The NOKTAH wordmark is the only place Montserrat appears. */
+.wordmark {
+    font-family: 'Montserrat', sans-serif;
+    font-style: italic;
+    font-weight: 700;
+}
+
+/* Brand-coloured link text; the colours arrive as custom properties from brandVars(). */
+.brand-ink {
+    color: var(--brand-ink);
+}
+
+.dark .brand-ink {
+    color: var(--brand-ink-dark);
+}
+
+/* "Noktah" means dot: every section heading ends in a small teal one. */
+.noktah-dot {
+    display: inline-block;
+    width: 0.24em;
+    height: 0.24em;
+    margin-left: 0.07em;
+    border-radius: 9999px;
+    background-color: #14B8A6;
 }

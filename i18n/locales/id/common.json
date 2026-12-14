@@ -1,34 +1,29 @@
 {
   "nav": {
+    "label": "Navigasi utama",
     "home": "Beranda",
-    "about": "Tentang Kami",
-    "brands": "Merek Kami",
-    "contact": "Hubungi Kami",
+    "about": "Tentang kami",
+    "brands": "Merek kami",
     "career": "Karier",
+    "contact": "Hubungi kami",
     "toggleMenu": "Buka menu navigasi",
-    "toggleTheme": "Ganti mode gelap",
-    "language": "Bahasa"
+    "darkMode": "Mode gelap",
+    "lightMode": "Mode terang"
   },
   "footer": {
-    "tagline": "Induk merek dari CV. Amerta Meta Data yang menembus batas konvensional lewat inovasi lintas bidang.",
-    "officeHeading": "Kantor Kami",
-    "contactHeading": "Hubungi Kami",
-    "socialHeading": "Terhubung dengan Kami",
-    "quickLinks": "Tautan Cepat",
-    "brandsHeading": "Merek Kami",
-    "copyright": "© {year} Noktah Inovasi Teknologi. Seluruh hak cipta dilindungi.",
+    "tagline": "Menembus batas konvensional lewat inovasi lintas bidang.",
+    "city": "Yogyakarta, Indonesia",
+    "pagesHeading": "Halaman",
+    "brandsHeading": "Merek",
+    "copyright": "© {year} Noktah",
     "privacy": "Kebijakan Privasi",
     "terms": "Syarat & Ketentuan",
     "dataDeletion": "Penghapusan Data"
   },
-  "brandTaglines": {
-    "eskala": "Pemasaran Digital Fasilitas Kesehatan",
-    "venyu": "Manajemen Venue Olahraga"
-  },
   "common": {
     "logoAlt": "Logo Noktah",
-    "opensInNewTab": "Terbuka di tab baru",
+    "opensInNewTab": "terbuka di tab baru",
     "lastUpdated": "Terakhir diperbarui",
-    "backToTop": "Kembali ke atas"
+    "onThisPage": "Di halaman ini"
   }
 }
